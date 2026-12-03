@@ -11,6 +11,12 @@ WORD = "petrichor"
 
 
 def main() -> int:
+    # This entry takes no arguments; reject stray ones loudly instead of
+    # silently ignoring them, so a typo'd invocation cannot look successful.
+    if len(sys.argv) > 1:
+        print(f"error: unexpected arguments: {sys.argv[1:]!r}", file=sys.stderr)
+        return 2
+
     # Self-checks: exactly one word, alphabetic, no spaces/punctuation.
     if not isinstance(WORD, str) or not WORD:
         print("error: word is empty", file=sys.stderr)
